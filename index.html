@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>통합 사례관리 시스템 — 사회복지 기관용</title>
+<meta name="description" content="초기면접부터 사후관리까지, 사회복지 사례관리 전 과정의 서식 작성·관리와 AI 작성 보조를 지원하는 기관용 시스템">
+<style>
+  :root{
+    --ink:#1d3133; --teal:#1e6f6b; --teal-deep:#15514e;
+    --mist:#e3efee; --paper:#ffffff; --bg:#f4f7f7; --line:#d4e0df;
+  }
+  *{box-sizing:border-box; margin:0}
+  body{font-family:"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",sans-serif;
+       background:var(--bg); color:var(--ink); line-height:1.65;
+       word-break:keep-all}
+  .wrap{max-width:860px; margin:0 auto; padding:0 20px}
+  header{padding:64px 0 40px; border-bottom:1px solid var(--line)}
+  .eyebrow{font-size:14px; letter-spacing:.12em; color:var(--teal); font-weight:700}
+  h1{font-size:clamp(28px,5vw,40px); line-height:1.3; margin:10px 0 14px}
+  .lead{font-size:17px; color:#3c5052; max-width:620px}
+  /* 시그니처 — 사례관리 7단계 흐름 띠 (이 시스템이 다루는 실제 과정) */
+  .flow{display:flex; flex-wrap:wrap; gap:6px; margin:28px 0 0; padding:0; list-style:none}
+  .flow li{background:var(--mist); color:var(--teal-deep); font-size:13px; font-weight:600;
+           padding:6px 12px; border-radius:999px}
+  .flow li::after{content:"→"; margin-left:12px; color:#9bb8b6}
+  .flow li:last-child::after{content:""}
+  .dl{background:var(--paper); border:1px solid var(--line); border-radius:14px;
+      padding:32px 28px; margin:36px 0; text-align:center}
+  .btn{display:inline-block; background:var(--teal); color:#fff; text-decoration:none;
+       font-size:18px; font-weight:700; padding:16px 36px; border-radius:10px}
+  .btn:hover{background:var(--teal-deep)}
+  .btn:focus-visible{outline:3px solid var(--teal); outline-offset:3px}
+  .dl small{display:block; margin-top:12px; color:#5d7274; font-size:13px}
+  .dl small a{color:var(--teal)}
+  h2{font-size:20px; margin:44px 0 14px; padding-left:12px; border-left:4px solid var(--teal)}
+  .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px}
+  .cards div{background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:18px}
+  .cards b{display:block; margin-bottom:6px; color:var(--teal-deep)}
+  .cards p, ol, .lic p{font-size:15px; color:#3c5052}
+  ol{padding-left:22px} ol li{margin:8px 0}
+  .lic{background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:18px 22px}
+  .lic p{margin:6px 0}
+  /* 51 — 업데이트 내역 */
+  .rel{background:var(--paper); border:1px solid var(--line); border-radius:10px;
+       padding:6px 22px 12px}
+  .rel article{padding:14px 0; border-bottom:1px dashed var(--line)}
+  .rel article:last-child{border-bottom:0}
+  .rel .ver{font-weight:700; color:var(--teal-deep)}
+  .rel time{font-size:13px; color:#5d7274; margin-left:10px}
+  .rel ul{margin:8px 0 0; padding-left:20px; font-size:15px; color:#3c5052}
+  .rel ul li{margin:3px 0}
+  .rel .fallback{font-size:15px; color:#5d7274; padding:14px 0; margin:0}
+  .rel .fallback a{color:var(--teal)}
+  footer{margin:56px 0 40px; padding-top:20px; border-top:1px solid var(--line);
+         font-size:14px; color:#5d7274}
+  footer a{color:var(--teal)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">사회복지 기관용</div>
+  <h1>통합 사례관리 시스템</h1>
+  <p class="lead">초기면접부터 사후관리까지 — 사례관리 전 과정의 서식 작성과 관리,
+  그리고 AI 작성 보조를 한 곳에서. 데이터는 기관 PC에만 저장됩니다.</p>
+  <ul class="flow" aria-label="사례관리 과정">
+    <li>초기면접</li><li>사정</li><li>계획</li><li>실행</li><li>평가</li><li>종결</li><li>사후관리</li>
+  </ul>
+</header>
+
+<div class="dl">
+  <a class="btn" href="https://github.com/mangfeel/casemgmt/releases/latest/download/casemgmt_Setup.exe">
+    최신 버전 설치 파일 내려받기
+  </a>
+  <small>Windows 10 이상 · 위 버튼은 항상 최신 버전을 받습니다 ·
+  <a href="https://github.com/mangfeel/casemgmt/releases">과거 버전과 변경 내역</a></small>
+</div>
+
+<h2>특징</h2>
+<div class="cards">
+  <div><b>서식 전 과정</b><p>접수·동의서부터 종결·사후관리 보고서까지 20종 서식의
+  작성·결재·인쇄를 지원합니다.</p></div>
+  <div><b>AI 작성 보조</b><p>이용자의 사례 기록을 바탕으로 서식 초안 작성을
+  도와줍니다. 직원이 등록한 AI 키로 동작합니다.</p></div>
+  <div><b>서버 1대, 설치는 한 번</b><p>기관 PC 한 대에만 설치합니다. 직원들은 사내망에서
+  브라우저로 접속하므로 직원 PC 설치가 없습니다.</p></div>
+  <div><b>데이터는 기관 안에</b><p>이용자 정보는 외부 서버가 아니라 기관 서버 PC에만
+  저장되고 암호화 자동 백업이 동작합니다.</p></div>
+</div>
+
+<h2>시작하기</h2>
+<ol>
+  <li>위 버튼으로 <strong>casemgmt_Setup.exe</strong>를 받아 설치합니다 (C:\casemgmt)</li>
+  <li>바탕화면 아이콘을 더블클릭하면 서버가 시작되고 브라우저가 자동으로 열립니다</li>
+  <li>화면의 가입 신청으로 기관 정보를 보내 주세요 — 승인 후 라이선스 키와
+      초기 계정 안내를 드립니다</li>
+  <li>키 입력 → 로그인 → 비밀번호 변경 후 바로 사용할 수 있습니다</li>
+</ol>
+
+<h2>라이선스 안내</h2>
+<div class="lic">
+  <p>· 기관 단위 라이선스로 제공됩니다 (무료 체험 30일 포함)</p>
+  <p>· 라이선스는 서버 1대 전용입니다. 같은 키로 둘 이상이 동시에 실행되면
+     충돌이 감지되어 시스템 보호를 위해 서버가 자동 종료됩니다</p>
+  <p>· 라이선스 확인 시 접속 IP가 기록됩니다</p>
+  <p>· 서버 PC 교체·윈도우 재설치 시에는 연락 주세요</p>
+</div>
+
+<h2>업데이트 내역</h2>
+<div class="rel" id="release-list">
+  <p class="fallback">전체 업데이트 내역은
+    <a href="https://github.com/mangfeel/casemgmt/releases">GitHub Releases 페이지</a>에서
+    보실 수 있습니다.</p>
+</div>
+
+<footer>
+  가입 신청은 프로그램 안의 신청 화면을 이용해 주세요 · 기타 문의:
+  <a href="mailto:casemgmt@naver.com">casemgmt@naver.com</a><br>
+  ⓒ 2026 W·M. All rights reserved.
+</footer>
+
+</div>
+
+<script>
+/* 51 — 릴리즈 목록을 받아 업데이트 내역 섹션에 표시.
+   실패하면 위 폴백 문구(GitHub 링크)가 그대로 남아 페이지는 깨지지 않는다.
+   외부 데이터는 전부 textContent로 삽입한다(innerHTML 금지 — 주입 차단). */
+(function () {
+  var box = document.getElementById('release-list');
+  fetch('https://api.github.com/repos/mangfeel/casemgmt/releases?per_page=10')
+    .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+    .then(function (list) {
+      if (!list || !list.length) throw 0;
+      box.textContent = '';
+      list.forEach(function (rel) {
+        var art = document.createElement('article');
+        var head = document.createElement('div');
+        var ver = document.createElement('span');
+        ver.className = 'ver';
+        ver.textContent = rel.tag_name;
+        var when = document.createElement('time');
+        when.textContent = new Date(rel.published_at).toLocaleDateString('ko-KR',
+          { year: 'numeric', month: 'long', day: 'numeric' });
+        head.appendChild(ver); head.appendChild(when); art.appendChild(head);
+        var ul = document.createElement('ul');
+        String(rel.body || '').split('\n').forEach(function (line) {
+          line = line.replace(/^[-*\u2022]\s*/, '').trim();
+          if (!line) return;
+          var li = document.createElement('li');
+          li.textContent = line;
+          ul.appendChild(li);
+        });
+        if (ul.children.length) art.appendChild(ul);
+        box.appendChild(art);
+      });
+    })
+    .catch(function () { /* 폴백 문구 유지 */ });
+})();
+</script>
+</body>
+</html>
